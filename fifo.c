@@ -1,11 +1,13 @@
-#include<stdio.h>
-int main(){
+#include "page-input.h"
+int main(void){
     int n,size;
     printf("Enter the total number of pages:");
-    scanf("%d",&n);
+    if (!read_page_number(1, MAX_REFERENCES, &n, "reference count"))
+        return 1;
     int pages[n];
     printf("Enter the frame size:");
-    scanf("%d",&size);
+    if (!read_page_number(1, MAX_FRAMES, &size, "frame count"))
+        return 1;
     int hit=0,fault=0;
     int frames[size];
     for(int i=0;i<size;i++){
@@ -13,7 +15,8 @@ int main(){
     }
     printf("Enter the page numbers:\n");
     for(int i=0;i<n;i++){
-        scanf("%d",&pages[i]);
+        if (!read_page_number(0, INT_MAX, &pages[i], "page number"))
+            return 1;
     }
     int idx = 0, check = 0;
     for(int i=0;i<n;i++){
